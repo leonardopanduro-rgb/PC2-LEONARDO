@@ -30,9 +30,7 @@ function Products() {
 
       setMessage("");
     } catch (error: unknown) {
-      setMessage(
-        getErrorMessage(error, "Error al cargar productos")
-      );
+      setMessage(getErrorMessage(error, "Error al cargar productos"));
     }
   }
 
@@ -42,7 +40,7 @@ function Products() {
 
   async function handleDelete(id: number) {
     const confirmed = window.confirm(
-      "Â¿Seguro que deseas eliminar este producto?"
+      "Â¿Seguro que deseas eliminar este producto?",
     );
 
     if (!confirmed) {
@@ -54,26 +52,23 @@ function Products() {
 
       await loadProducts();
     } catch (error: unknown) {
-      setMessage(
-        getErrorMessage(error, "Error al eliminar producto")
-      );
+      setMessage(getErrorMessage(error, "Error al eliminar producto"));
     }
   }
 
   return (
     <main className="mx-auto max-w-6xl p-4">
       <div className="mb-4 flex items-center justify-between gap-4">
-      <h1 className="text-2xl font-bold">Productos</h1>
+        <h1 className="text-2xl font-bold">Productos</h1>
 
-      <Link className="btn btn-primary" to="/products/new">Crear producto</Link>
+        <Link className="btn btn-primary" to="/products/new">
+          Crear producto
+        </Link>
       </div>
 
       {message && <div className="alert alert-error mb-4">{message}</div>}
 
-      <ProductTable
-        products={products}
-        onDelete={handleDelete}
-      />
+      <ProductTable products={products} onDelete={handleDelete} />
 
       <div className="mt-4 flex items-center justify-center gap-3">
         <button

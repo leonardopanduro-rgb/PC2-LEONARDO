@@ -16,12 +16,10 @@ export interface PostRegister {
   fullName: string;
 }
 
-export async function registerUser(
-  data: PostRegister
-): Promise<AuthResponse> {
+export async function registerUser(data: PostRegister): Promise<AuthResponse> {
   const response = await axios.post<AuthResponse>(
     `${backendUrl}/auth/register`,
-    data
+    data,
   );
 
   return response.data;
@@ -33,21 +31,16 @@ export interface PostLogin {
   password: string;
 }
 
-export async function loginUser(
-  data: PostLogin
-): Promise<AuthResponse> {
+export async function loginUser(data: PostLogin): Promise<AuthResponse> {
   const response = await axios.post<AuthResponse>(
     `${backendUrl}/auth/login`,
-    data
+    data,
   );
 
   return response.data;
 }
 
-export type ProductAvailability =
-  | "DISPONIBLE"
-  | "AGOTADO"
-  | "PROXIMAMENTE";
+export type ProductAvailability = "DISPONIBLE" | "AGOTADO" | "PROXIMAMENTE";
 
 export interface Product {
   id: number;
@@ -91,16 +84,13 @@ function getAuthConfig() {
 
 export async function getProducts(
   page: number,
-  size = 10
+  size = 10,
 ): Promise<ProductPage> {
-  const response = await axios.get<ProductPage>(
-    `${backendUrl}/products`,
-    {
-      params: { page, size },
+  const response = await axios.get<ProductPage>(`${backendUrl}/products`, {
+    params: { page, size },
 
-      ...getAuthConfig(),
-    }
-  );
+    ...getAuthConfig(),
+  });
 
   return response.data;
 }
@@ -108,7 +98,7 @@ export async function getProducts(
 export async function getProduct(id: number): Promise<Product> {
   const response = await axios.get<Product>(
     `${backendUrl}/products/${id}`,
-    getAuthConfig()
+    getAuthConfig(),
   );
 
   return response.data;
@@ -130,13 +120,11 @@ export interface ProductRequest {
   availability: ProductAvailability;
 }
 
-export async function createProduct(
-  data: ProductRequest
-): Promise<Product> {
+export async function createProduct(data: ProductRequest): Promise<Product> {
   const response = await axios.post<Product>(
     `${backendUrl}/products`,
     data,
-    getAuthConfig()
+    getAuthConfig(),
   );
 
   return response.data;
@@ -144,27 +132,24 @@ export async function createProduct(
 
 export async function updateProduct(
   id: number,
-  data: ProductRequest
+  data: ProductRequest,
 ): Promise<Product> {
   const response = await axios.put<Product>(
     `${backendUrl}/products/${id}`,
     data,
-    getAuthConfig()
+    getAuthConfig(),
   );
 
   return response.data;
 }
 
 export async function deleteProduct(id: number): Promise<void> {
-  await axios.delete(
-    `${backendUrl}/products/${id}`,
-    getAuthConfig()
-  );
+  await axios.delete(`${backendUrl}/products/${id}`, getAuthConfig());
 }
 
 export function getErrorMessage(
   error: unknown,
-  defaultMessage: string
+  defaultMessage: string,
 ): string {
   if (axios.isAxiosError(error)) {
     const backendError = error.response?.data as

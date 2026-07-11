@@ -48,49 +48,52 @@ function Register() {
 
   return (
     <main className="min-h-[calc(100vh-64px)] bg-base-200 p-4">
-    <form onSubmit={handleSubmit} className="card bg-base-100 mx-auto mt-8 max-w-md shadow-md">
-      <div className="card-body gap-4">
-      <h1 className="card-title text-2xl">Registro</h1>
+      <form
+        onSubmit={handleSubmit}
+        className="card bg-base-100 mx-auto mt-8 max-w-md shadow-md"
+      >
+        <div className="card-body gap-4">
+          <h1 className="card-title text-2xl">Registro</h1>
 
-      <input
-        className="input input-bordered w-full"
-        type="text"
-        placeholder="Username"
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
+          <input
+            className="input input-bordered w-full"
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
 
-      <input
-        className="input input-bordered w-full"
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-      />
+          <input
+            className="input input-bordered w-full"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
 
-      <input
-        className="input input-bordered w-full"
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
+          <input
+            className="input input-bordered w-full"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
 
-      <input
-        className="input input-bordered w-full"
-        type="text"
-        placeholder="Nombre completo"
-        value={fullName}
-        onChange={(event) => setFullName(event.target.value)}
-      />
+          <input
+            className="input input-bordered w-full"
+            type="text"
+            placeholder="Nombre completo"
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+          />
 
-      <button className="btn btn-primary w-full" type="submit">
-        Registrarse
-      </button>
+          <button className="btn btn-primary w-full" type="submit">
+            Registrarse
+          </button>
 
-      {message && <div className="alert alert-error">{message}</div>}
-      </div>
-    </form>
+          {message && <div className="alert alert-error">{message}</div>}
+        </div>
+      </form>
     </main>
   );
 }

@@ -56,9 +56,7 @@ function ProductForm() {
         setImageUrl(product.imageUrl ?? "");
         setAvailability(product.availability);
       } catch (error: unknown) {
-        setMessage(
-          getErrorMessage(error, "Error al cargar el producto")
-        );
+        setMessage(getErrorMessage(error, "Error al cargar el producto"));
       }
     }
 
@@ -111,8 +109,8 @@ function ProductForm() {
           error,
           isEditing
             ? "Error al actualizar el producto"
-            : "Error al crear el producto"
-        )
+            : "Error al crear el producto",
+        ),
       );
     }
   }
@@ -120,83 +118,83 @@ function ProductForm() {
   return (
     <main className="min-h-[calc(100vh-64px)] bg-base-200 p-4">
       <section className="card bg-base-100 mx-auto max-w-xl shadow-md">
-      <div className="card-body">
-      <h1 className="card-title text-2xl">
-        {isEditing ? "Editar producto" : "Crear producto"}
-      </h1>
+        <div className="card-body">
+          <h1 className="card-title text-2xl">
+            {isEditing ? "Editar producto" : "Crear producto"}
+          </h1>
 
-      <form className="mt-2 grid gap-4" onSubmit={handleSubmit}>
-        <input
-          className="input input-bordered w-full"
-          type="text"
-          placeholder="Nombre"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
+          <form className="mt-2 grid gap-4" onSubmit={handleSubmit}>
+            <input
+              className="input input-bordered w-full"
+              type="text"
+              placeholder="Nombre"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
 
-        <textarea
-          className="textarea textarea-bordered w-full"
-          placeholder="DescripciÃ³n"
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-        />
+            <textarea
+              className="textarea textarea-bordered w-full"
+              placeholder="DescripciÃ³n"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
 
-        <input
-          className="input input-bordered w-full"
-          type="text"
-          placeholder="CategorÃ­a"
-          value={category}
-          onChange={(event) => setCategory(event.target.value)}
-        />
+            <input
+              className="input input-bordered w-full"
+              type="text"
+              placeholder="CategorÃ­a"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            />
 
-        <input
-          className="input input-bordered w-full"
-          type="number"
-          step="0.01"
-          placeholder="Precio"
-          value={price}
-          onChange={(event) => setPrice(event.target.value)}
-        />
+            <input
+              className="input input-bordered w-full"
+              type="number"
+              step="0.01"
+              placeholder="Precio"
+              value={price}
+              onChange={(event) => setPrice(event.target.value)}
+            />
 
-        <input
-          className="input input-bordered w-full"
-          type="number"
-          placeholder="Stock"
-          value={stock}
-          onChange={(event) => setStock(event.target.value)}
-        />
+            <input
+              className="input input-bordered w-full"
+              type="number"
+              placeholder="Stock"
+              value={stock}
+              onChange={(event) => setStock(event.target.value)}
+            />
 
-        <input
-          className="input input-bordered w-full"
-          type="url"
-          placeholder="URL de imagen"
-          value={imageUrl}
-          onChange={(event) => setImageUrl(event.target.value)}
-        />
+            <input
+              className="input input-bordered w-full"
+              type="url"
+              placeholder="URL de imagen"
+              value={imageUrl}
+              onChange={(event) => setImageUrl(event.target.value)}
+            />
 
-        <select
-          className="select select-bordered w-full"
-          value={availability}
-          onChange={(event) =>
-            setAvailability(
-              event.target.value as ProductAvailability
-            )
-          }
-        >
-          <option value="DISPONIBLE">Disponible</option>
-          <option value="AGOTADO">Agotado</option>
-          <option value="PROXIMAMENTE">PrÃ³ximamente</option>
-        </select>
+            <select
+              className="select select-bordered w-full"
+              value={availability}
+              onChange={(event) =>
+                setAvailability(event.target.value as ProductAvailability)
+              }
+            >
+              <option value="DISPONIBLE">Disponible</option>
+              <option value="AGOTADO">Agotado</option>
+              <option value="PROXIMAMENTE">PrÃ³ximamente</option>
+            </select>
 
-        <button className="btn btn-primary" type="submit">
-          {isEditing ? "Actualizar" : "Crear"}
-        </button>
-      </form>
+            <button className="btn btn-primary" type="submit">
+              {isEditing ? "Actualizar" : "Crear"}
+            </button>
+          </form>
 
-      {message && <div className="alert alert-error mt-4">{message}</div>}
+          {message && <div className="alert alert-error mt-4">{message}</div>}
 
-      <Link className="btn mt-4" to="/products">Cancelar</Link>
-      </div>
+          <Link className="btn mt-4" to="/products">
+            Cancelar
+          </Link>
+        </div>
       </section>
     </main>
   );
