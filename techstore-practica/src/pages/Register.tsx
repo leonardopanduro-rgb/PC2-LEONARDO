@@ -1,77 +1,98 @@
-import {useState} from 'react'
-import {useNavigate} from 'react-router-dom'
-import type {FormEvent} from 'react'
+import { useState } from "react";
 
-import {getErrorMessage, registerUser} from '../api/api'
+import type { FormEvent } from "react";
+
+import { useNavigate } from "react-router-dom";
+
+import { getErrorMessage, registerUser } from "../api/Api";
+
 function Register() {
+  const [username, setUsername] = useState("");
 
-    const [username, setUsername] = useState('');
-    const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
 
+  const [password, setPassword] = useState("");
 
-    const [password, setPassword] = useState('');
-    const [fullname, setFullname] = useState('');
-    const [message, setMessage] = useState('');
-    const navigate = useNavigate();
+  const [fullName, setFullName] = useState("");
 
-    async function handleSubmit(event: FormEvent) {
-        event.preventDefault();
-        if (!username || !password || !email || !fullname) {
+  const [message, setMessage] = useState("");
 
-            setMessage('Por favor, complete todos los campos.');
-            return;
-        }
-        const data = {
-            username,
-            email,
-            password,
-            fullName: fullname,
-        };
-        try {
-            const response = await registerUser(data);
-            localStorage.setItem('token', response.token);
-            navigate('/products');
-        } catch (error:unknown) {
-            setMessage(getErrorMessage(error, 'Error al registrar usuario'));
-        }
+  const navigate = useNavigate();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!username || !email || !password || !fullName) {
+      setMessage("Completa todos los campos");
+
+      return;
     }
 
-    return (
-        <form onSubmit={handleSubmit} className="p-4">
-            <h1 className="text-2xl font-bold mb-4">Registro</h1>
-            <input 
-            className="border p-2 mb-4 w-full"
-            type="text" 
-            placeholder="Username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}/> 
-            
-            <input
-            className="border p-2 mb-4 w-full"
-            type="email" 
-            placeholder="Email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}/>
+    const data = {
+      username,
+      email,
+      password,
+      fullName,
+    };
 
-            <input
-            className="border p-2 mb-4 w-full"
-            type="password" 
-            placeholder="Password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}/>
+    try {
+      const response = await registerUser(data);
 
-            <input
-            className="border p-2 mb-4 w-full"
-            type="text" 
-            placeholder="Full Name"
-            value={fullname}
-            onChange={(event) => setFullname(event.target.value)}/>
+      localStorage.setItem("token", response.token);
 
-            <button
-            className="bg-blue-500 text-white p-2 rounded w-full"
-            type="submit">Register</button>
-            <p> {message}</p>
-        </form>
-    );
+      navigate("/products");
+    } catch (error: unknown) {
+      setMessage(getErrorMessage(error, "Error al registrar usuario"));
+    }
+  }
+
+  return (
+    <main className="min-h-[calc(100vh-64px)] bg-base-200 p-4">
+    <form onSubmit={handleSubmit} className="card bg-base-100 mx-auto mt-8 max-w-md shadow-md">
+      <div className="card-body gap-4">
+      <h1 className="card-title text-2xl">Registro</h1>
+
+      <input
+        className="input input-bordered w-full"
+        type="text"
+        placeholder="Username"
+        value={username}
+        onChange={(event) => setUsername(event.target.value)}
+      />
+
+      <input
+        className="input input-bordered w-full"
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
+
+      <input
+        className="input input-bordered w-full"
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+
+      <input
+        className="input input-bordered w-full"
+        type="text"
+        placeholder="Nombre completo"
+        value={fullName}
+        onChange={(event) => setFullName(event.target.value)}
+      />
+
+      <button className="btn btn-primary w-full" type="submit">
+        Registrarse
+      </button>
+
+      {message && <div className="alert alert-error">{message}</div>}
+      </div>
+    </form>
+    </main>
+  );
 }
-            
+
+export default Register;
